@@ -75,19 +75,24 @@ lando exec php-mariadb -- mysql -h mariadb -u testuser -ptestpass testdb -e "SEL
 ```
 
 ```bash
-# MariaDB SSL wrappers live on PATH and append skip-ssl after caller args
+# MariaDB SSL wrappers are on PATH
 lando exec php-mariadb -- which mariadb | grep -q "/usr/local/bin/mariadb"
-lando exec php-mariadb -- grep -E -q 'exec .+"\$@" --skip-ssl-verify-server-cert' /usr/local/bin/mariadb
+lando exec php-mariadb -- which mariadb-dump | grep -q "/usr/local/bin/mariadb-dump"
 ```
 
 ```bash
-# --defaults-file ignores lando.cnf; wrappers still connect (Drush-style)
-lando exec php-mariadb -- bash -c 'f=/tmp/lando-defaults-file.cnf; printf "%s\n" "[client]" "user=testuser" "password=testpass" "host=mariadb" > "$f"; mariadb --defaults-file="$f" testdb -e "SELECT 1"'
+# Unwrapped MariaDB 11 client with --defaults-file fails against a non-TLS server
+lando exec php-mariadb -- bash -c 'printf "%s\n" "[client]" "user=testuser" "password=testpass" "host=mariadb106" > /tmp/mariadb106.cnf'
+lando exec php-mariadb -- bash -c '/usr/bin/mariadb --defaults-file=/tmp/mariadb106.cnf testdb -e "SELECT 1" 2>&1 | grep -q "ERROR 2026"'
 ```
 
 ```bash
-# mysql name wrapper also works with --defaults-file
-lando exec php-mariadb -- bash -c 'f=/tmp/lando-defaults-file.cnf; printf "%s\n" "[client]" "user=testuser" "password=testpass" "host=mariadb" > "$f"; mysql --defaults-file="$f" testdb -e "SELECT 1"'
+# Wrapped clients with --defaults-file connect to a non-TLS server (Drush sql:*)
+lando exec php-mariadb -- mariadb --defaults-file=/tmp/mariadb106.cnf testdb -e "SELECT 1"
+lando exec php-mariadb -- mysql --defaults-file=/tmp/mariadb106.cnf testdb -e "SELECT 1"
+lando exec php-mariadb -- mariadb-dump --defaults-file=/tmp/mariadb106.cnf testdb > /dev/null
+lando exec php-mariadb -- mysqldump --defaults-file=/tmp/mariadb106.cnf testdb > /dev/null
+lando exec php-mariadb -- mariadb-admin --defaults-file=/tmp/mariadb106.cnf ping
 ```
 
 ```bash
