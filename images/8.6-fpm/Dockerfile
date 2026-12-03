@@ -56,18 +56,23 @@ RUN \
 # install-php-extensions can't be used here as its configure flags don't match these unreleased versions.
 # imap is omitted as it is unmaintained and does not compile against PHP 8.6.
 RUN \
-  apt-get update && apt-get install -y libmemcached-dev libsasl2-dev liblz4-dev libzstd-dev zlib1g-dev \
+  apt-get update && apt-get install -y \
+    libmemcached11t64 liblz4-1 libzstd1 libsasl2-2 \
+    libmemcached-dev libsasl2-dev liblz4-dev libzstd-dev zlib1g-dev \
   && build_ext() { \
     git clone --quiet --recursive "https://github.com/$1.git" "/tmp/$2" \
     && git -C "/tmp/$2" checkout --quiet --recurse-submodules "$3" \
     && cd "/tmp/$2" && phpize && ./configure $4 && make -j"$(nproc)" && make install \
     && docker-php-ext-enable "$2" && cd / && rm -rf "/tmp/$2"; \
   } \
-  && build_ext krakjoe/apcu apcu fb2c942552a3f5dab7f4dea4afb5cf0831222c57 \
-  && build_ext phpredis/phpredis redis 5b60b125aba347159b0c9c319296fbb3c5ed9214 \
+  && build_ext krakjoe/apcu apcu 5f76aa6322da038885e4eeb2b59f9708a4266206 \
+  && build_ext phpredis/phpredis redis 13568d96b2a02f0fc0b9c30735be20f6d5d1ea6a \
     "--enable-redis-lzf --enable-redis-zstd --with-libzstd --enable-redis-lz4 --with-liblz4" \
   && build_ext php-memcached-dev/php-memcached memcached 0b52d3657140750fa0eddd20cdbfc6edc8fbdadd \
-    "--enable-memcached-session --enable-memcached-json --enable-memcached-sasl"
+    "--enable-memcached-session --enable-memcached-json --enable-memcached-sasl" \
+  && apt-get purge -y libmemcached-dev libhashkit-dev libsasl2-dev liblz4-dev libzstd-dev zlib1g-dev \
+  && apt-get autoremove -y \
+  && rm -rf /var/lib/apt/lists/*
 
 # Install xdebug but disable it by default
 RUN install-php-extensions xdebug/xdebug@master \

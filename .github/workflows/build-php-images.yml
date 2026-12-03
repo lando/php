@@ -27,9 +27,11 @@ jobs:
           - image: php
             tag: 8.6-fpm-7
             context: images/8.6-fpm
+            min_php: 8.6.0
           - image: php
             tag: 8.6-apache-7
             context: images/8.6-apache
+            min_php: 8.6.0
           - image: php
             tag: 8.5-fpm-7
             context: images/8.5-fpm

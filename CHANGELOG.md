@@ -4,6 +4,7 @@
 * Added support for PHP 8.6
 * PHP 8.6 images ship MySQL 8.4 and 9.7 clients instead of the EOL 8.0 client
 * PHP 8.6 images do not include the `imap` extension as it is unmaintained and does not support PHP 8.6
+* PHP 8.6 images use the official upstream ZTS bases; `max_execution_time` counts wall-clock time
 * Added MySQL 9.x client support and fall back to the 8.4 client when the requested client is not available in the image
 
 ## v1.12.0 - [March 8, 2026](https://github.com/lando/php/releases/tag/v1.12.0)
