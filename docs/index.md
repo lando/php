@@ -19,6 +19,7 @@ services:
 
 ## Supported versions
 
+*   [8.6](https://hub.docker.com/r/devwithlando/php)
 *   [8.5](https://hub.docker.com/r/devwithlando/php)
 *   [8.4](https://hub.docker.com/r/devwithlando/php)
 *   [8.3](https://hub.docker.com/r/devwithlando/php)
@@ -28,6 +29,10 @@ services:
 *   [7.4](https://hub.docker.com/r/devwithlando/php)
 *   [7.3](https://hub.docker.com/r/devwithlando/php)
 *   [custom](https://docs.lando.dev/services/lando-3.html#overrides)
+
+::: info PHP 8.6 is ZTS
+PHP 8.6 images use the official `php:8.6-apache-trixie` and `php:8.6-fpm-trixie` bases, which upstream now ships as ZTS. Earlier versions are NTS. In ZTS builds, `max_execution_time` and `set_time_limit()` count wall-clock time, and extensions load in Zend's thread-safe mode.
+:::
 
 ## Legacy versions
 
