@@ -1,6 +1,5 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
-* Updated the minimum dependency version to [@lando/nginx@1.6.0](https://github.com/lando/nginx/releases/tag/v1.6.0)
 * Added minimum PHP version build checks for supported PHP `8.2`–`8.5` images [#255](https://github.com/lando/php/pull/255)
 * Added support for PHP 8.6
 * PHP 8.6 images ship MySQL 8.4 and 9.7 clients instead of the EOL 8.0 client
