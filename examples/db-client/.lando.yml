@@ -40,6 +40,14 @@ services:
       password: testpass
       database: testdb
 
+  # MariaDB 10.6 server has no TLS, which MariaDB 11 clients require by default
+  mariadb106:
+    type: mariadb:10.6
+    creds:
+      user: testuser
+      password: testpass
+      database: testdb
+
   # Test auto-detection (both mysql and mariadb present; mariadb should win)
   php-auto:
     type: php:8.4
