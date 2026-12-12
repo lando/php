@@ -1,5 +1,7 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
+## v1.13.0 - [December 12, 2026](https://github.com/lando/php/releases/tag/v1.13.0)
+
 * Added support for PHP `8.6` [#257](https://github.com/lando/php/pull/257)
 * Switched PHP `8.6` images to upstream thread-safe (ZTS) builds. `max_execution_time` and `set_time_limit()` count wall-clock time
 * Omitted the `imap` extension from PHP `8.6` images because it does not support PHP `8.6`
