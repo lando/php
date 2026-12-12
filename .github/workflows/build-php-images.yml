@@ -154,7 +154,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/digests"
           touch "$RUNNER_TEMP/digests/${DIGEST#sha256:}"
       - name: Upload digest
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: digests-${{ matrix.target.tag }}-${{ matrix.platform.arch }}
           path: ${{ runner.temp }}/digests/*
@@ -171,12 +171,12 @@ jobs:
         target: *targets
     steps:
       - name: Download amd64 digest
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: digests-${{ matrix.target.tag }}-amd64
           path: ${{ runner.temp }}/digests/amd64
       - name: Download arm64 digest
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: digests-${{ matrix.target.tag }}-arm64
           path: ${{ runner.temp }}/digests/arm64
