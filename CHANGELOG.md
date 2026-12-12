@@ -1,11 +1,10 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
 
-* Added minimum PHP version build checks for supported PHP `8.2`–`8.5` images [#255](https://github.com/lando/php/pull/255)
-* Added support for PHP 8.6
-* PHP 8.6 images ship MySQL 8.4 and 9.7 clients instead of the EOL 8.0 client
-* PHP 8.6 images do not include the `imap` extension as it is unmaintained and does not support PHP 8.6
-* PHP 8.6 images use the official upstream ZTS bases; `max_execution_time` counts wall-clock time
-* Added MySQL 9.x client support and fall back to the 8.4 client when the requested client is not available in the image
+* Added support for PHP `8.6` [#257](https://github.com/lando/php/pull/257)
+* Switched PHP `8.6` images to upstream thread-safe (ZTS) builds. `max_execution_time` and `set_time_limit()` count wall-clock time
+* Omitted the `imap` extension from PHP `8.6` images because it does not support PHP `8.6`
+* Included MySQL `8.4` and `9.7` clients instead of the `8.0` client in PHP `8.6` images
+* Added MySQL `9.x` client support and a fallback to the `8.4` client when the requested client is unavailable in the image
 
 ## v1.12.0 - [March 8, 2026](https://github.com/lando/php/releases/tag/v1.12.0)
 
