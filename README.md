@@ -18,7 +18,7 @@ Add a `php` service to your Landofile
 ```yaml
 services:
   myservice:
-    type: php:8.5
+    type: php:8.6
     via: nginx
     webroot: www
 ```
