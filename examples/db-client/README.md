@@ -75,6 +75,27 @@ lando exec php-mariadb -- mysql -h mariadb -u testuser -ptestpass testdb -e "SEL
 ```
 
 ```bash
+# MariaDB SSL wrappers are on PATH
+lando exec php-mariadb -- which mariadb | grep -q "/usr/local/bin/mariadb"
+lando exec php-mariadb -- which mariadb-dump | grep -q "/usr/local/bin/mariadb-dump"
+```
+
+```bash
+# Unwrapped MariaDB 11 client with --defaults-file fails against a non-TLS server
+lando exec php-mariadb -- bash -c 'printf "%s\n" "[client]" "user=testuser" "password=testpass" "host=mariadb106" > /tmp/mariadb106.cnf'
+lando exec php-mariadb -- bash -c '/usr/bin/mariadb --defaults-file=/tmp/mariadb106.cnf testdb -e "SELECT 1" 2>&1 | grep -q "ERROR 2026"'
+```
+
+```bash
+# Wrapped clients with --defaults-file connect to a non-TLS server (Drush sql:*)
+lando exec php-mariadb -- mariadb --defaults-file=/tmp/mariadb106.cnf testdb -e "SELECT 1"
+lando exec php-mariadb -- mysql --defaults-file=/tmp/mariadb106.cnf testdb -e "SELECT 1"
+lando exec php-mariadb -- mariadb-dump --defaults-file=/tmp/mariadb106.cnf testdb > /dev/null
+lando exec php-mariadb -- mysqldump --defaults-file=/tmp/mariadb106.cnf testdb > /dev/null
+lando exec php-mariadb -- mariadb-admin --defaults-file=/tmp/mariadb106.cnf ping
+```
+
+```bash
 # mysqldump works without column-statistics errors (skip-column-statistics)
 lando exec php-mysql84 -- mysqldump -h mysql84 -u testuser -ptestpass testdb --no-data > /dev/null
 ```

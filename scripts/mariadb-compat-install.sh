@@ -7,6 +7,31 @@ set -e
 
 echo "Installing MariaDB compatibility wrappers..."
 
+# MariaDB 11 clients require TLS by default, and lando.cnf is skipped when callers
+# such as Drush pass --defaults-file, so pass the flag on the command line too.
+# Option-file flags must come first, so the wrapper inserts it after them.
+SSL_FLAG="--skip-ssl-verify-server-cert"
+for cmd in mariadb mariadb-admin mariadb-dump mariadb-check mariadb-import mariadb-show; do
+  real="/usr/bin/$cmd"
+  [[ -x "$real" ]] || continue
+  if ! timeout 5 "$real" --help 2>/dev/null | grep -q -- '--ssl-verify-server-cert'; then
+    echo "  Skipping SSL wrapper for $cmd (client does not support $SSL_FLAG)"
+    continue
+  fi
+
+  cat > "/usr/local/bin/$cmd" << EOF
+#!/bin/bash
+args=()
+while [[ "\$1" == --no-defaults || "\$1" == --print-defaults || "\$1" == --defaults-*=* ]]; do
+  args+=("\$1")
+  shift
+done
+exec -a "\$0" $real "\${args[@]}" $SSL_FLAG "\$@"
+EOF
+  chmod +x "/usr/local/bin/$cmd"
+  echo "  Created SSL wrapper: $cmd"
+done
+
 # Create wrapper scripts for each mysql* command that maps to mariadb* equivalent
 for cmd in mysql mysqldump mysqladmin mysqlcheck mysqlimport mysqlshow; do
   suffix="${cmd#mysql}"
